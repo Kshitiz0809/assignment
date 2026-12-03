@@ -1,0 +1,30 @@
+{
+  "name": "hotel-rate-comparator",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n temporal,server,worker,web -c magenta,blue,green,cyan \"npm:temporal\" \"npm:server\" \"npm:worker\" \"npm:frontend\"",
+    "temporal": "npm run temporal -w backend",
+    "server": "npm run server -w backend",
+    "worker": "npm run worker -w backend",
+    "frontend": "npm run dev -w frontend",
+    "test": "npm test -w backend && npm test -w frontend",
+    "test:backend": "npm test -w backend",
+    "test:frontend": "npm test -w frontend",
+    "test:coverage": "npm run test:coverage -w backend",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
+    "build": "npm run build -w backend && npm run build -w frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "typescript": "~5.9.3"
+  },
+  "description": "Hotel search that compares two suppliers through Temporal workflows (Node.js + TypeScript + React)",
+  "engines": {
+    "node": ">=18.18"
+  }
+}
